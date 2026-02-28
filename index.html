@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Autos Usados | Compra y venta con garantía</title>
+  <meta name="description" content="Encontrá tu próximo auto usado. Transparencia, peritaje, financiación y transferencia segura. Agenda una visita hoy." />
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --panel:#0f1629;
+      --card:#111a2f;
+      --muted:#9aa7bd;
+      --text:#e9eef7;
+      --brand:#6ee7ff;
+      --brand2:#a78bfa;
+      --ok:#22c55e;
+      --warn:#f59e0b;
+      --bad:#ef4444;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(110,231,255,.22), transparent 60%),
+        radial-gradient(900px 600px at 95% 0%, rgba(167,139,250,.20), transparent 55%),
+        radial-gradient(900px 600px at 50% 110%, rgba(34,197,94,.10), transparent 55%),
+        var(--bg);
+      line-height:1.35;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      color:var(--muted);
+      backdrop-filter: blur(10px);
+    }
+    .pill b{color:var(--text); font-weight:600}
+    header{
+      position:sticky; top:0; z-index:50;
+      background:linear-gradient(to bottom, rgba(11,15,25,.85), rgba(11,15,25,.35));
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: conic-gradient(from 180deg, var(--brand), var(--brand2), var(--brand));
+      box-shadow: 0 10px 26px rgba(110,231,255,.15);
+    }
+    .navlinks{display:flex; gap:14px; align-items:center}
+    .navlinks a{color:var(--muted); font-size:14px}
+    .navlinks a:hover{color:var(--text)}
+    .cta{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:linear-gradient(90deg, rgba(110,231,255,.18), rgba(167,139,250,.18));
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--text);
+      font-weight:650;
+      box-shadow: 0 12px 28px rgba(0,0,0,.28);
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .cta:hover{transform: translateY(-1px)}
+    .ghost{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:none;
+      color:var(--text);
+    }
+
+    /* Hero */
+    .hero{
+      padding:44px 0 18px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .heroCard{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .heroMain{padding:26px}
+    h1{
+      margin:10px 0 10px;
+      font-size: clamp(30px, 3.6vw, 48px);
+      line-height:1.05;
+      letter-spacing:-.7px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:16px;
+      max-width: 56ch;
+    }
+    .heroBullets{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin:16px 0 18px;
+    }
+    .bullet{
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:14px;
+    }
+    .bullet b{color:var(--text)}
+    .heroActions{display:flex; gap:10px; flex-wrap:wrap}
+    .heroArt{
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      border-left:1px solid rgba(255,255,255,.08);
+      background:
+        radial-gradient(600px 240px at 20% 0%, rgba(110,231,255,.14), transparent 70%),
+        radial-gradient(540px 220px at 100% 40%, rgba(167,139,250,.12), transparent 70%),
+        rgba(0,0,0,.14);
+    }
+    .stat{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      border-radius: 18px;
+      padding:14px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .stat .k{font-size:12px; color:var(--muted)}
+    .stat .v{font-size:20px; font-weight:800; letter-spacing:-.4px}
+    .bar{
+      height:10px; border-radius:999px;
+      background:rgba(255,255,255,.08);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .bar > i{
+      display:block; height:100%; width:70%;
+      background: linear-gradient(90deg, var(--brand), var(--brand2));
+      opacity:.85;
+    }
+
+    /* Filters */
+    .filters{
+      margin:18px 0 8px;
+      padding:14px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      box-shadow: 0 12px 26px rgba(0,0,0,.22);
+    }
+    .filtersGrid{
+      display:grid;
+      grid-template-columns: 1.3fr .8fr .8fr .8fr .9fr auto;
+      gap:10px;
+      align-items:end;
+    }
+    label{display:block; font-size:12px; color:var(--muted); margin:0 0 6px}
+    input, select{
+      width:100%;
+      padding:11px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(15,22,41,.60);
+      color:var(--text);
+      outline:none;
+    }
+    input::placeholder{color:rgba(154,167,189,.75)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: linear-gradient(90deg, rgba(110,231,255,.16), rgba(167,139,250,.16));
+      color:var(--text);
+      font-weight:700;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn.secondary{
+      background: rgba(255,255,255,.04);
+    }
+    .helperRow{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin:10px 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+
+    /* Cars grid */
+    section{padding:22px 0}
+    .sectionHead{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+      margin:8px 0 12px;
+    }
+    h2{margin:0; font-size:20px; letter-spacing:-.3px}
+    .count{color:var(--muted); font-size:13px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap:12px;
+    }
+    .card{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      overflow:hidden;
+      box-shadow: 0 16px 34px rgba(0,0,0,.26);
+      display:flex;
+      flex-direction:column;
+      min-height: 100%;
+    }
+    .thumb{
+      position:relative;
+      height:170px;
+      background:
+        radial-gradient(220px 140px at 15% 20%, rgba(110,231,255,.16), transparent 60%),
+        radial-gradient(240px 160px at 90% 30%, rgba(167,139,250,.14), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.01));
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex;
+      align-items:flex-end;
+      padding:12px;
+    }
+    .badges{display:flex; gap:8px; flex-wrap:wrap}
+    .badge{
+      font-size:12px;
+      padding:6px 9px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      backdrop-filter: blur(8px);
+    }
+    .badge.ok{border-color: rgba(34,197,94,.35)}
+    .badge.warn{border-color: rgba(245,158,11,.35)}
+    .badge.hot{border-color: rgba(110,231,255,.35)}
+    .cardBody{padding:14px}
+    .titleRow{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+    }
+    .carTitle{
+      font-weight:800; letter-spacing:-.25px;
+      margin:0 0 4px;
+      font-size:16px;
+    }
+    .price{
+      font-weight:900;
+      letter-spacing:-.4px;
+      font-size:16px;
+      white-space:nowrap;
+    }
+    .meta{
+      display:flex; flex-wrap:wrap;
+      gap:8px;
+      color:var(--muted);
+      font-size:13px;
+      margin:8px 0 10px;
+    }
+    .meta span{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      padding:6px 8px;
+      border-radius:999px;
+    }
+    .cardActions{
+      margin-top:auto;
+      padding:12px 14px 14px;
+      display:flex; gap:10px;
+    }
+    .cardActions .btn{flex:1}
+    .cardActions .btn.secondary{flex:0 0 auto}
+
+    /* Trust + steps */
+    .cols{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .panel{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius2);
+      padding:16px;
+      box-shadow: var(--shadow);
+    }
+    .steps{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+    .step{
+      display:flex; gap:12px; align-items:flex-start;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius:18px;
+      padding:12px;
+      color:var(--muted);
+    }
+    .num{
+      width:30px; height:30px;
+      border-radius:12px;
+      display:grid; place-items:center;
+      background: linear-gradient(90deg, rgba(110,231,255,.25), rgba(167,139,250,.25));
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--text);
+      font-weight:900;
+      flex:0 0 auto;
+    }
+    .step b{color:var(--text)}
+    .faq details{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius:16px;
+      padding:12px;
+    }
+    .faq details + details{margin-top:10px}
+    summary{cursor:pointer; color:var(--text); font-weight:700}
+    details p{color:var(--muted); margin:10px 0 0}
+
+    /* Contact */
+    .contactGrid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:12px;
+    }
+    textarea{min-height:110px; resize:vertical}
+
+    footer{
+      padding:26px 0 34px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Modal */
+    .modalOverlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.62);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:100;
+    }
+    .modal{
+      width:min(860px, 100%);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 24px 70px rgba(0,0,0,.55);
+      overflow:hidden;
+    }
+    .modalTop{
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      padding:14px 16px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.14);
+    }
+    .modalTop b{letter-spacing:-.2px}
+    .x{
+      width:36px; height:36px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      cursor:pointer;
+    }
+    .modalContent{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:0;
+    }
+    .modalImg{
+      min-height:320px;
+      background:
+        radial-gradient(320px 180px at 10% 20%, rgba(110,231,255,.18), transparent 60%),
+        radial-gradient(340px 200px at 90% 20%, rgba(167,139,250,.16), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.01));
+      border-right:1px solid rgba(255,255,255,.08);
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      gap:10px;
+    }
+    .modalBody{padding:16px}
+    .kv{display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin:12px 0}
+    .kv div{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius:16px;
+      padding:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .kv div b{color:var(--text)}
+    .modalBtns{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .note{color:var(--muted); font-size:12px; margin-top:10px}
+
+    /* Floating WhatsApp */
+    .float{
+      position:fixed; right:16px; bottom:16px; z-index:60;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .float a{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: linear-gradient(90deg, rgba(34,197,94,.18), rgba(110,231,255,.14));
+      box-shadow: 0 18px 46px rgba(0,0,0,.35);
+      font-weight:800;
+    }
+    .float small{
+      display:block; text-align:right; color:var(--muted);
+      font-size:12px; margin-right:6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .heroGrid{grid-template-columns: 1fr}
+      .heroArt{border-left:none; border-top:1px solid rgba(255,255,255,.08)}
+      .filtersGrid{grid-template-columns: 1fr 1fr 1fr; }
+      .filtersGrid .span2{grid-column: span 2}
+      .grid{grid-template-columns: repeat(2, minmax(0,1fr))}
+      .cols{grid-template-columns:1fr}
+      .contactGrid{grid-template-columns:1fr}
+      .modalContent{grid-template-columns:1fr}
+      .modalImg{border-right:none; border-bottom:1px solid rgba(255,255,255,.08)}
+    }
+    @media (max-width: 560px){
+      .navlinks{display:none}
+      .filtersGrid{grid-template-columns: 1fr 1fr}
+      .grid{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Ir al inicio">
+          <span class="logo" aria-hidden="true"></span>
+          <span>AutoMarket</span>
+        </a>
+        <nav class="navlinks" aria-label="Navegación">
+          <a href="#autos">Autos</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <button class="cta" id="btnPrimaryCta" type="button">Publicá tu auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="heroGrid heroCard">
+          <div class="heroMain">
+            <span class="pill">✔️ <b>Autos usados</b> verificados • Financiación • Transferencia segura</span>
+            <h1>Encontrá tu próximo auto usado sin vueltas.</h1>
+            <p class="sub">
+              Stock curado, historial claro y acompañamiento en todo el proceso.
+              Elegís, lo revisás y cerrás con tranquilidad.
+            </p>
+
+            <div class="heroBullets">
+              <div class="bullet"><b>Peritaje</b> y revisión mecánica</div>
+              <div class="bullet"><b>Documentación</b> y transferencia</div>
+              <div class="bullet"><b>Financiación</b> con opciones flexibles</div>
+              <div class="bullet"><b>Entrega</b> coordinada y segura</div>
+            </div>
+
+            <div class="heroActions">
+              <a class="cta" href="#autos">Ver autos disponibles</a>
+              <a class="cta ghost" href="#contacto">Agendar una visita</a>
+            </div>
+          </div>
+
+          <aside class="heroArt" aria-label="Indicadores de confianza">
+            <div class="stat">
+              <div>
+                <div class="k">Tiempo promedio de venta</div>
+                <div class="v">9 días</div>
+              </div>
+              <div style="min-width:140px">
+                <div class="k" style="text-align:right">Demanda actual</div>
+                <div class="bar" title="Indicador ilustrativo"><i></i></div>
+              </div>
+            </div>
+
+            <div class="stat">
+              <div>
+                <div class="k">Autos revisados</div>
+                <div class="v">+1.250</div>
+              </div>
+              <div style="text-align:right">
+                <div class="k">Satisfacción</div>
+                <div class="v">4,8/5</div>
+              </div>
+            </div>
+
+            <div class="stat">
+              <div>
+                <div class="k">Atención</div>
+                <div class="v">Hoy</div>
+              </div>
+              <div style="text-align:right">
+                <div class="k">Canales</div>
+                <div class="v">WhatsApp</div>
+              </div>
+            </div>
+
+            <span class="pill">🔒 Pagos y reserva con comprobante</span>
+          </aside>
+        </div>
+
+        <div class="filters" aria-label="Filtros de búsqueda">
+          <div class="filtersGrid">
+            <div class="span2">
+              <label for="q">Buscar</label>
+              <input id="q" type="search" placeholder="Ej: Corolla, Gol, 2018, automático..." />
+            </div>
+
+            <div>
+              <label for="brand">Marca</label>
+              <select id="brand">
+                <option value="">Todas</option>
+                <option>Toyota</option>
+                <option>Volkswagen</option>
+                <option>Ford</option>
+                <option>Chevrolet</option>
+                <option>Renault</option>
+                <option>Peugeot</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="priceMax">Precio máx.</label>
+              <select id="priceMax">
+                <option value="">Sin límite</option>
+                <option value="9000">USD 9.000</option>
+                <option value="13000">USD 13.000</option>
+                <option value="17000">USD 17.000</option>
+                <option value="23000">USD 23.000</option>
+                <option value="30000">USD 30.000</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="yearMin">Año mín.</label>
+              <select id="yearMin">
+                <option value="">Cualquiera</option>
+                <option>2012</option><option>2014</option><option>2016</option><option>2018</option><option>2020</option><option>2022</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="kmMax">KM máx.</label>
+              <select id="kmMax">
+                <option value="">Sin límite</option>
+                <option value="60000">60.000</option>
+                <option value="90000">90.000</option>
+                <option value="120000">120.000</option>
+                <option value="160000">160.000</option>
+              </select>
+            </div>
+
+            <button class="btn" id="btnReset" type="button">Limpiar</button>
+          </div>
+
+          <div class="helperRow">
+            <span class="chip">📍 Buenos Aires (ejemplo)</span>
+            <span class="chip">🧾 Transferencia incluida</span>
+            <span class="chip">🛠️ Garantía opcional</span>
+            <span class="chip" id="activeFilters">Sin filtros</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="autos">
+      <div class="container">
+        <div class="sectionHead">
+          <div>
+            <h2>Autos disponibles</h2>
+            <div class="count" id="countText">Cargando…</div>
+          </div>
+          <div class="pill">Tip: tocá “Ver detalle” para specs y contacto</div>
+        </div>
+
+        <div class="grid" id="carsGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="container">
+        <div class="cols">
+          <div class="panel">
+            <h2>Cómo funciona</h2>
+            <p class="sub" style="margin-top:10px">
+              Un flujo simple para comprar o vender con claridad y menos riesgo.
+            </p>
+            <div class="steps">
+              <div class="step"><span class="num">1</span><div><b>Elegís</b> el auto y pedís info.</div></div>
+              <div class="step"><span class="num">2</span><div><b>Revisás</b> historial, peritaje y papeles.</div></div>
+              <div class="step"><span class="num">3</span><div><b>Reservás</b> y coordinás prueba de manejo.</div></div>
+              <div class="step"><span class="num">4</span><div><b>Cerrás</b> con transferencia y entrega segura.</div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Confianza primero</h2>
+            <p class="sub" style="margin-top:10px">
+              Señales claras para decidir rápido: documentación, condición y transparencia.
+            </p>
+
+            <div class="steps">
+              <div class="step"><span class="num">✓</span><div><b>Historial</b> y dominio (si aplica).</div></div>
+              <div class="step"><span class="num">✓</span><div><b>Checklist</b> mecánico + interior/exterior.</div></div>
+              <div class="step"><span class="num">✓</span><div><b>Opciones</b> de financiación / permuta.</div></div>
+              <div class="step"><span class="num">✓</span><div><b>Soporte</b> en trámites y entrega.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="panel faq">
+          <h2>Preguntas frecuentes</h2>
+
+          <details>
+            <summary>¿Puedo reservar un auto?</summary>
+            <p>Sí. La reserva congela el precio por un período acordado y se descuenta del total al concretar.</p>
+          </details>
+
+          <details>
+            <summary>¿Hacen financiación?</summary>
+            <p>Podés ofrecer diferentes planes (cuotas, anticipo, etc.). En este demo es un texto editable.</p>
+          </details>
+
+          <details>
+            <summary>¿Qué incluye la transferencia?</summary>
+            <p>Gestión administrativa y acompañamiento. Los costos dependen del caso y jurisdicción.</p>
+          </details>
+
+          <details>
+            <summary>¿Aceptan permuta?</summary>
+            <p>Podés habilitar permuta según stock. Marcá autos con badge “Permuta” para destacarlo.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="contactGrid">
+          <div class="panel">
+            <h2>Contacto</h2>
+            <p class="sub" style="margin-top:10px">Dejanos tu consulta y te respondemos hoy.</p>
+
+            <form id="contactForm">
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px">
+                <div>
+                  <label for="name">Nombre</label>
+                  <input id="name" required placeholder="Tu nombre" />
+                </div>
+                <div>
+                  <label for="phone">WhatsApp</label>
+                  <input id="phone" required placeholder="+54 11 1234 5678" />
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:10px">
+                <div>
+                  <label for="type">Estoy</label>
+                  <select id="type">
+                    <option>Buscando comprar</option>
+                    <option>Quiero vender</option>
+                    <option>Quiero permutar</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="when">Cuándo</label>
+                  <select id="when">
+                    <option>Esta semana</option>
+                    <option>En 2 semanas</option>
+                    <option>Este mes</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top:10px">
+                <label for="msg">Mensaje</label>
+                <textarea id="msg" required placeholder="Contanos qué auto te interesa, presupuesto, zona, etc."></textarea>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px">
+                <button class="btn" type="submit">Enviar consulta</button>
+                <button class="btn secondary" type="button" id="btnPrefill">Prefill ejemplo</button>
+              </div>
+
+              <div class="note" id="formNote" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h2>¿Querés vender tu auto?</h2>
+            <p class="sub" style="margin-top:10px">
+              Publicalo con fotos y datos. Te ayudamos a fijar precio y cerrar rápido.
+            </p>
+
+            <div class="steps">
+              <div class="step"><span class="num">1</span><div><b>Datos</b>: año, km, versión y estado.</div></div>
+              <div class="step"><span class="num">2</span><div><b>Fotos</b>: interior/exterior + detalles.</div></div>
+              <div class="step"><span class="num">3</span><div><b>Precio</b>: sugerencia y estrategia.</div></div>
+              <div class="step"><span class="num">4</span><div><b>Venta</b>: visitas, negociación y trámites.</div></div>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="cta" href="#contacto">Quiero vender</a>
+              <a class="cta ghost" href="#autos">Ver stock</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+        <div>© <span id="year"></span> AutoMarket — Demo de landing. Reemplazá textos, precios y WhatsApp.</div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap">
+          <a href="#faq">Términos</a>
+          <a href="#contacto">Privacidad</a>
+          <a href="#top">Volver arriba</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <div class="float" aria-label="Acciones rápidas">
+    <small>Respuesta rápida</small>
+    <a id="waFloat" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+
+  <!-- Modal -->
+  <div class="modalOverlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modalTop">
+        <b id="modalTitle">Detalle del auto</b>
+        <button class="x" id="modalClose" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modalContent">
+        <div class="modalImg">
+          <div class="badges" id="modalBadges"></div>
+          <div class="pill" id="modalPrice"></div>
+        </div>
+        <div class="modalBody">
+          <div class="pill" id="modalSubtitle"></div>
+          <div class="kv" id="modalKv"></div>
+          <div class="modalBtns">
+            <a class="btn" id="modalWhatsApp" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <button class="btn secondary" id="modalReserve" type="button">Reservar</button>
+          </div>
+          <div class="note" id="modalNote"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== Demo data (reemplazá por tu API/DB) ======
+    const CARS = [
+      { id: 1, brand:"Toyota", model:"Corolla XEi", year:2018, km: 82000, price: 16800, trans:"AT", fuel:"Nafta", loc:"CABA", tags:["Verificado","Garantía"], hot:true },
+      { id: 2, brand:"Volkswagen", model:"Gol Trend", year:2016, km: 98000, price: 9800, trans:"MT", fuel:"Nafta", loc:"GBA", tags:["Oportunidad"], hot:false },
+      { id: 3, brand:"Ford", model:"Fiesta SE", year:2017, km: 76000, price: 11200, trans:"MT", fuel:"Nafta", loc:"CABA", tags:["Verificado"], hot:true },
+      { id: 4, brand:"Chevrolet", model:"Onix LT", year:2019, km: 64000, price: 12800, trans:"MT", fuel:"Nafta", loc:"GBA", tags:["Verificado","Permuta"], hot:false },
+      { id: 5, brand:"Renault", model:"Sandero Privilege", year:2015, km: 118000, price: 8600, trans:"MT", fuel:"Nafta", loc:"CABA", tags:["Oportunidad"], hot:false },
+      { id: 6, brand:"Peugeot", model:"208 Allure", year:2020, km: 52000, price: 15900, trans:"AT", fuel:"Nafta", loc:"CABA", tags:["Verificado","Permuta"], hot:true },
+      { id: 7, brand:"Toyota", model:"Etios XLS", year:2017, km: 89000, price: 10500, trans:"MT", fuel:"Nafta", loc:"GBA", tags:["Verificado"], hot:false },
+      { id: 8, brand:"Volkswagen", model:"Vento Comfortline", year:2015, km: 124000, price: 13600, trans:"AT", fuel:"Nafta", loc:"CABA", tags:["Verificado","Garantía"], hot:false },
+      { id: 9, brand:"Ford", model:"EcoSport Titanium", year:2018, km: 93000, price: 15400, trans:"AT", fuel:"Nafta", loc:"GBA", tags:["Permuta"], hot:false },
+    ];
+
+    // ====== Helpers ======
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
+    const fmtUSD = (n) => "USD " + n.toLocaleString("es-AR");
+    const fmtKM = (n) => n.toLocaleString("es-AR") + " km";
+
+    // Replace with your WhatsApp number in international format (no +, no spaces)
+    const WHATSAPP_NUMBER = "5491112345678";
+    const waLink = (text) =>
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+    // ====== Render cards ======
+    const carsGrid = $("#carsGrid");
+    const countText = $("#countText");
+
+    function badgeClass(tag){
+      const t = tag.toLowerCase();
+      if (t.includes("verificado") || t.includes("garant")) return "ok";
+      if (t.includes("oportun")) return "warn";
+      return "hot";
+    }
+
+    function renderCars(list){
+      carsGrid.innerHTML = "";
+      countText.textContent = `${list.length} autos encontrados`;
+      list.forEach(car => {
+        const el = document.createElement("article");
+        el.className = "card";
+        el.innerHTML = `
+          <div class="thumb">
+            <div class="badges">
+              ${car.hot ? `<span class="badge hot">🔥 Alta demanda</span>` : ``}
+              ${car.tags.slice(0,2).map(t => `<span class="badge ${badgeClass(t)}">${t}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="cardBody">
+            <div class="titleRow">
+              <div>
+                <p class="carTitle">${car.brand} ${car.model}</p>
+                <div class="count">${car.loc}</div>
+              </div>
+              <div class="price">${fmtUSD(car.price)}</div>
+            </div>
+
+            <div class="meta">
+              <span>📅 ${car.year}</span>
+              <span>🧭 ${fmtKM(car.km)}</span>
+              <span>⚙️ ${car.trans}</span>
+              <span>⛽ ${car.fuel}</span>
+            </div>
+          </div>
+
+          <div class="cardActions">
+            <button class="btn" data-action="detail" data-id="${car.id}" type="button">Ver detalle</button>
+            <a class="btn secondary" href="${waLink(`Hola! Me interesa el ${car.brand} ${car.model} ${car.year}. ¿Sigue disponible?`)}" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        `;
+        carsGrid.appendChild(el);
+      });
+    }
+
+    // ====== Filters ======
+    const q = $("#q");
+    const brand = $("#brand");
+    const priceMax = $("#priceMax");
+    const yearMin = $("#yearMin");
+    const kmMax = $("#kmMax");
+    const activeFilters = $("#activeFilters");
+
+    function applyFilters(){
+      const text = q.value.trim().toLowerCase();
+      const b = brand.value.trim();
+      const p = priceMax.value ? Number(priceMax.value) : Infinity;
+      const y = yearMin.value ? Number(yearMin.value) : -Infinity;
+      const k = kmMax.value ? Number(kmMax.value) : Infinity;
+
+      const res = CARS.filter(c => {
+        const matchesText = !text || `${c.brand} ${c.model} ${c.year} ${c.trans} ${c.fuel} ${c.loc}`.toLowerCase().includes(text);
+        const matchesBrand = !b || c.brand === b;
+        const matchesPrice = c.price <= p;
+        const matchesYear = c.year >= y;
+        const matchesKm = c.km <= k;
+        return matchesText && matchesBrand && matchesPrice && matchesYear && matchesKm;
+      });
+
+      const chips = [];
+      if (text) chips.push(`“${text}”`);
+      if (b) chips.push(b);
+      if (priceMax.value) chips.push(`≤ ${fmtUSD(Number(priceMax.value))}`);
+      if (yearMin.value) chips.push(`≥ ${yearMin.value}`);
+      if (kmMax.value) chips.push(`≤ ${Number(kmMax.value).toLocaleString("es-AR")} km`);
+      activeFilters.textContent = chips.length ? `Filtros: ${chips.join(" · ")}` : "Sin filtros";
+
+      renderCars(res);
+    }
+
+    [q, brand, priceMax, yearMin, kmMax].forEach(el => {
+      el.addEventListener("input", applyFilters);
+      el.addEventListener("change", applyFilters);
+    });
+
+    $("#btnReset").addEventListener("click", () => {
+      q.value = "";
+      brand.value = "";
+      priceMax.value = "";
+      yearMin.value = "";
+      kmMax.value = "";
+      applyFilters();
+    });
+
+    // ====== Modal ======
+    const overlay = $("#modalOverlay");
+    const modalClose = $("#modalClose");
+    const modalTitle = $("#modalTitle");
+    const modalSubtitle = $("#modalSubtitle");
+    const modalBadges = $("#modalBadges");
+    const modalPrice = $("#modalPrice");
+    const modalKv = $("#modalKv");
+    const modalWhatsApp = $("#modalWhatsApp");
+    const modalReserve = $("#modalReserve");
+    const modalNote = $("#modalNote");
+
+    function openModal(car){
+      modalTitle.textContent = `${car.brand} ${car.model}`;
+      modalSubtitle.textContent = `${car.year} • ${fmtKM(car.km)} • ${car.loc}`;
+      modalPrice.textContent = fmtUSD(car.price);
+
+      modalBadges.innerHTML = `
+        ${car.hot ? `<span class="badge hot">🔥 Alta demanda</span>` : ``}
+        ${car.tags.map(t => `<span class="badge ${badgeClass(t)}">${t}</span>`).join("")}
+      `;
+
+      modalKv.innerHTML = `
+        <div><span>Transmisión</span><br><b>${car.trans}</b></div>
+        <div><span>Combustible</span><br><b>${car.fuel}</b></div>
+        <div><span>Año</span><br><b>${car.year}</b></div>
+        <div><span>Kilómetros</span><br><b>${fmtKM(car.km)}</b></div>
+      `;
+
+      modalWhatsApp.href = waLink(`Hola! Quiero más info del ${car.brand} ${car.model} ${car.year} (${fmtKM(car.km)}). ¿Podemos coordinar una visita?`);
+      modalNote.textContent = "Nota: información ilustrativa. Reemplazá por tus condiciones reales (garantía, papeles, costos).";
+
+      overlay.style.display = "flex";
+      document.body.style.overflow = "hidden";
+      modalReserve.onclick = () => {
+        modalNote.textContent = "✅ Reserva creada (demo). Conectalo a tu checkout / CRM.";
+      };
+    }
+
+    function closeModal(){
+      overlay.style.display = "none";
+      document.body.style.overflow = "";
+      modalNote.textContent = "";
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e) => { if(e.target === overlay) closeModal(); });
+    document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeModal(); });
+
+    carsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action='detail']");
+      if(!btn) return;
+      const id = Number(btn.dataset.id);
+      const car = CARS.find(c => c.id === id);
+      if(car) openModal(car);
+    });
+
+    // ====== CTAs + form ======
+    $("#btnPrimaryCta").addEventListener("click", () => {
+      location.hash = "#contacto";
+      $("#type").value = "Quiero vender";
+      $("#msg").value = "Quiero vender mi auto. Marca/modelo/año/km: \nEstado general: \nZona: \nPrecio estimado (si tenés): ";
+      $("#name").focus();
+    });
+
+    $("#btnPrefill").addEventListener("click", () => {
+      $("#name").value = "Rom";
+      $("#phone").value = "+54 11 1234 5678";
+      $("#type").value = "Buscando comprar";
+      $("#when").value = "Esta semana";
+      $("#msg").value = "Estoy buscando un auto automático 2018+ con menos de 90.000 km. Presupuesto: USD 15.000. Zona: CABA.";
+    });
+
+    $("#contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("#name").value.trim();
+      const phone = $("#phone").value.trim();
+      const type = $("#type").value;
+      const when = $("#when").value;
+      const msg = $("#msg").value.trim();
+
+      const text = `Hola! Soy ${name}. (${phone})\nEstoy: ${type}\nCuándo: ${when}\nMensaje: ${msg}`;
+      $("#formNote").innerHTML = `Listo. Se abrirá WhatsApp con tu mensaje.`;
+      window.open(waLink(text), "_blank", "noopener");
+    });
+
+    // ====== Footer year + WhatsApp floating ======
+    $("#year").textContent = new Date().getFullYear();
+    $("#waFloat").href = waLink("Hola! Quiero información sobre autos usados. ¿Me ayudás?");
+    applyFilters();
+  </script>
+</body>
+</html>
